@@ -149,6 +149,10 @@ Detailed rubrics with concrete examples are in [`methodology/scoring_criteria.md
 
 ## Key Findings
 
+### Lessons for enterprise AI deployment
+
+Models that achieve 95%+ on isolated coding tasks can still fail 40–60% of the time on sequential pipeline tasks. Surface-level benchmarks are insufficient for deployment decisions in regulated environments. The dominant failure mode — "plausible but wrong" — is invisible to automated testing and dangerous precisely because it passes code review. Any organisation deploying AI for multi-step analytical workflows needs domain-expert evaluation, not just code-correctness metrics.
+
 **Headline result:** No LLM produced a fully correct end-to-end pipeline until the latest model generation:
 
 - **OpenAI:** first fully correct at GPT-5 (high)
@@ -238,6 +242,12 @@ python scripts/generate_radar.py     # Radar charts, step difficulty, timeline
 python scripts/aggregate_scores.py   # Aggregate statistics
 ```
 
+### For AI deployment decision-makers
+
+This framework is domain-specific in its content but domain-agnostic in its methodology. The five scoring dimensions — tool selection, parameter accuracy, output compatibility, scientific validity, and executability — generalise to any domain where AI-generated workflows must be validated against expert ground truth: legal document drafting, financial model construction, clinical decision support, or any multi-step analytical pipeline.
+
+The key insight for deployment: **standard code-generation benchmarks do not predict real-world pipeline reliability.** A model can score well on HumanEval and still produce pipelines that are scientifically wrong in ways that no automated test catches. Deployment decisions in regulated or high-stakes environments require structured, domain-expert evaluation — not proxy metrics.
+
 ### Adapting this framework to other domains
 
 The evaluation methodology is designed to be **domain-agnostic**. To adapt it to a different field:
@@ -270,7 +280,7 @@ If you use this evaluation framework or reference these results, please cite:
   author = {Reska, Tim},
   title = {Systematic Evaluation of Large Language Models for Nanopore Metagenomics Pipeline Development},
   year = {2025},
-  url = {https://github.com/ttmgr/TR/tree/main/llm-eval}
+  url = {https://github.com/ttmgr/llm-metagenomics-eval}
 }
 ```
 
